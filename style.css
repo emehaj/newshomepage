@@ -1,0 +1,288 @@
+:root {
+    /* Primary */
+    --softOrange: hsl(35, 77%, 62%);
+    --softRed: hsl(5, 85%, 63%);
+
+    /* Neutral */
+    --offWhite: hsl(36, 100%, 99%);
+    --grayishBlue: hsl(233, 8%, 79%);
+    --darkGrayishBlue: hsl(236, 13%, 42%);
+    --veryDarkBlue: hsl(240, 100%, 5%);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    scrollbar-width: none;
+}
+
+body {
+    display: grid;
+    justify-items: center;
+    gap: 50px;
+    padding: 70px 20px;
+    font-family: "Inter", sans-serif;
+    background-color: var(--offWhite);
+    min-height: 100vh;
+    position: relative;
+}
+
+p {
+    font-weight: 400;
+    color: var(--darkGrayishBlue);
+}
+
+header {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    & > nav {
+        width: fit-content;
+
+        & > ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+
+            & > li:hover {
+                color: var(--softRed);
+                cursor: pointer;
+            }
+        }
+
+        & > img {
+            display: none;
+        }
+    }
+
+    & > .menu {
+        display: none;
+    }
+}
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    gap: 70px 30px;
+    grid-template-columns: 1fr 350px;
+    grid-template-areas: "main aside" "article article";
+
+    & > section.main {
+        width: 100%;
+        grid-area: main;
+
+        & > .illustration {
+            width: 100%;
+            aspect-ratio: 12 / 5;
+            background-repeat: no-repeat;
+            background-image: url("./images/image-web-3-desktop.jpg");
+            background-size: cover;
+        }
+
+        & > .text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+
+            & > h1 {
+                width: 240px;
+                font-size: clamp(40px, 1vw + 36.8px, 48px);
+                font-weight: 800;
+            }
+
+            & > .text-right {
+                display: grid;
+                align-content: space-between;
+
+                & > p {
+                    width: 100%;
+                    max-width: 350px;
+                    color: var(--darkGrayishBlue);
+                }
+
+                & > button {
+                    width: 157px;
+                    height: 48px;
+                    font-size: 1rem;
+                    font-weight: 700;
+                    color: var(--veryDarkBlue);
+                    background-color: var(--softRed);
+                    border: none;
+                    outline: none;
+
+                    &:hover {
+                        color: var(--offWhite);
+                        background-color: var(--veryDarkBlue);
+                        cursor: pointer;
+                    }
+                }
+            }
+        }
+    }
+
+    & > aside {
+        grid-area: aside;
+
+        padding: 20px;
+        background-color: var(--veryDarkBlue);
+        display: grid;
+        align-content: start;
+        gap: 30px;
+
+        & > h1 {
+            color: var(--softOrange);
+        }
+
+        & > article {
+            & > .heading {
+                color: var(--offWhite);
+                font-size: 22px;
+                font-weight: 700;
+                margin-bottom: 10px;
+
+                &:hover {
+                    color: var(--softOrange);
+                    cursor: pointer;
+                }
+            }
+
+            & > :last-child {
+                width: 100%;
+                max-width: 310px;
+            }
+
+            &:nth-child(3),
+            &:last-child {
+                padding-top: 30px;
+                border-top: 1px solid var(--darkGrayishBlue);
+            }
+        }
+    }
+
+    & > section.article {
+        grid-area: article;
+        display: flex;
+        justify-content: space-between;
+
+        & > article {
+            width: 100%;
+            max-width: 345px;
+            display: flex;
+            gap: 15px;
+
+            & > img {
+                width: 90px;
+            }
+
+            & > .text {
+                display: grid;
+                & > .num {
+                    font-size: 30px;
+                    font-weight: 800;
+                    color: var(--softRed);
+                }
+
+                & > .title {
+                    font-size: 19px;
+                    font-weight: 800;
+                    color: var(--veryDarkBlue);
+
+                    &:hover {
+                        color: var(--softRed);
+                        cursor: pointer;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 1060px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-areas: "main" "aside" "article";
+
+        & > section.main {
+            & > .text {
+                display: grid;
+                gap: 30px;
+
+                & > h1 {
+                    width: 100%;
+                    max-width: 320px;
+                }
+
+                & > .text-right {
+                    gap: 30px;
+                }
+            }
+        }
+
+        & > section.article {
+            display: grid;
+            gap: 40px;
+        }
+    }
+}
+
+@media screen and (max-width: 700px) {
+    header {
+        & > nav {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            right: 0;
+            padding-left: 50px;
+            background-color: rgba(0, 0, 0, 0.6);
+
+            & > ul {
+                position: absolute;
+                width: 70%;
+                height: 100%;
+                right: 0;
+                display: grid;
+                align-content: center;
+                padding-left: 40px;
+                background-color: var(--offWhite);
+            }
+
+            & > img {
+                position: absolute;
+                top: 50px;
+                right: 30px;
+                cursor: pointer;
+                display: block;
+            }
+
+            &.display {
+                display: block;
+            }
+        }
+
+        & > .menu {
+            display: block;
+            width: 40px;
+            height: 17px;
+            background-image: url("./images/icon-menu.svg");
+            background-repeat: no-repeat;
+            background-size: contain;
+            cursor: pointer;
+        }
+    }
+
+    main {
+        & > section.main {
+            & > .illustration {
+                aspect-ratio: 1 / 1;
+                background-image: url("./images/image-web-3-mobile.jpg");
+            }
+        }
+    }
+}
